@@ -21,7 +21,8 @@ ENTRY = (
 def validate_entry(text: str) -> str:
     """Validate the entry against the platform gate before writing.
 
-    Gate: 1-200 characters, not only whitespace, UTF-8 text.
+    Gate: 1-200 characters, not only whitespace, UTF-8 text, and exactly
+    one line (no embedded newline — the competition asks for a single line).
     Raises ValueError with a clear message when the gate fails.
     """
     if not (1 <= len(text) <= 200):
@@ -30,6 +31,8 @@ def validate_entry(text: str) -> str:
         )
     if not text.strip():
         raise ValueError("entry is only whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
     return text
 
 
